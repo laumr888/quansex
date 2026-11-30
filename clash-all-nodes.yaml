@@ -74,6 +74,32 @@ proxies:
     path: /a8f3-media-streak
     headers:
       Host: ljx111cloady-eo3429fa-tony0976.cloady.io
+- name: Alwaysdata-XHTTP
+  type: vless
+  server: sanlau.alwaysdata.net
+  port: 443
+  uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
+  network: xhttp
+  tls: true
+  udp: true
+  servername: sanlau.alwaysdata.net
+  xhttp-opts:
+    path: /591729e8fc7442f8af71397140713bb1
+    host: sanlau.alwaysdata.net
+    mode: packet-up
+- name: Alwaysdata-WS
+  type: vless
+  server: sanlau.alwaysdata.net
+  port: 443
+  uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
+  network: ws
+  tls: true
+  udp: true
+  servername: sanlau.alwaysdata.net
+  ws-opts:
+    path: /1a2d664b8a8f44fab47ee615cae6acb1
+    headers:
+      Host: sanlau.alwaysdata.net
 proxy-groups:
 - name: PROXY
   type: select
@@ -85,6 +111,8 @@ proxy-groups:
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
+  - Alwaysdata-XHTTP
+  - Alwaysdata-WS
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -94,6 +122,8 @@ proxy-groups:
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
+  - Alwaysdata-XHTTP
+  - Alwaysdata-WS
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -105,6 +135,8 @@ proxy-groups:
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
+  - Alwaysdata-XHTTP
+  - Alwaysdata-WS
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
