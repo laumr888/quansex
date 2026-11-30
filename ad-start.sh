@@ -1,74 +1,60 @@
 #!/bin/sh
-# alwaysdata dual-node launcher (VLESS+XHTTP node1 / VLESS+WS node2, one process)
-# Front VLESS/TCP inbound on $IP:$PORT (assigned by alwaysdata) routes by path
-# via fallbacks to two loopback inbounds. Secrets live in ./secrets.env:
-#   UUID, XHTTP_PATH, WS_PATH  (no secrets in this file)
-# ./ad-start.sh --check   validate config only
-set -eu
+# Alwaysdata dual-node launcher v2.
+# One site program, two parts supervised together:
+#   - Xray with two loopback backends: VLESS+XHTTP on 127.0.0.1:39101,
+#     VLESS+WS on 127.0.0.1:39102 (paths and UUID from ./secrets.env)
+#   - ad-router.js (Node) owning the platform $IP:$PORT, routing by path.
+# If either part dies the script exits so the platform restarts the program.
+# Usage: start.sh [--check]   (--check only validates the generated config)
+set -u
 cd "$(dirname "$0")"
-
-[ "${1:-}" = "--check" ] && IP=:: PORT=1
-
+set -a
 . ./secrets.env
-: "${UUID:?secrets.env missing UUID}"
-: "${XHTTP_PATH:?secrets.env missing XHTTP_PATH}"
-: "${WS_PATH:?secrets.env missing WS_PATH}"
-: "${IP:?IP not set: must be launched by the alwaysdata site}"
-: "${PORT:?PORT not set: must be launched by the alwaysdata site}"
+set +a
+: "${UUID:?UUID missing in secrets.env}"
+: "${XHTTP_PATH:?XHTTP_PATH missing in secrets.env}"
+: "${WS_PATH:?WS_PATH missing in secrets.env}"
+IP="${IP:-127.0.0.1}"
+PORT="${PORT:-8080}"
+export IP PORT
 
-config() {
-    cat <<JSON_EOF
+gen_config() {
+cat <<EOF
 {
-  "log": { "loglevel": "warning", "access": "none" },
+  "log": {"loglevel": "warning", "access": "none", "error": "./error.log"},
   "inbounds": [
-    {
-      "listen": "$IP",
-      "port": $PORT,
-      "protocol": "vless",
-      "settings": {
-        "users": [{ "id": "$UUID" }],
-        "decryption": "none",
-        "fallbacks": [
-          { "path": "$XHTTP_PATH", "dest": 39101 },
-          { "path": "$WS_PATH", "dest": 39102 }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "none",
-        "sockopt": { "trustedXForwardedFor": ["X-Forwarded-For"] }
-      }
-    },
     {
       "listen": "127.0.0.1",
       "port": 39101,
       "protocol": "vless",
-      "settings": { "users": [{ "id": "$UUID" }], "decryption": "none" },
-      "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": { "path": "$XHTTP_PATH", "mode": "auto" }
-      }
+      "settings": {"clients": [{"id": "$UUID"}], "decryption": "none"},
+      "streamSettings": {"network": "xhttp", "xhttpSettings": {"path": "$XHTTP_PATH", "mode": "auto"}}
     },
     {
       "listen": "127.0.0.1",
       "port": 39102,
       "protocol": "vless",
-      "settings": { "users": [{ "id": "$UUID" }], "decryption": "none" },
-      "streamSettings": {
-        "network": "ws",
-        "wsSettings": { "path": "$WS_PATH" }
-      }
+      "settings": {"clients": [{"id": "$UUID"}], "decryption": "none"},
+      "streamSettings": {"network": "ws", "wsSettings": {"path": "$WS_PATH"}}
     }
   ],
-  "outbounds": [{ "protocol": "freedom" }]
+  "outbounds": [{"protocol": "freedom"}]
 }
-JSON_EOF
+EOF
 }
 
 if [ "${1:-}" = "--check" ]; then
-    config | ./xray run -test -c stdin:
-else
-    umask 077
-    config > config.json
-    exec ./xray run -c config.json
+  gen_config | ./xray run -test -format json -config stdin:
+  exit $?
 fi
+
+gen_config > ./config.json
+./xray run -config ./config.json &
+XPID=$!
+node ./ad-router.js &
+NPID=$!
+while kill -0 "$XPID" 2>/dev/null && kill -0 "$NPID" 2>/dev/null; do
+  sleep 5
+done
+kill "$XPID" "$NPID" 2>/dev/null
+exit 1
