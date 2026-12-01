@@ -1,5 +1,5 @@
-# 五节点总订阅（静态合并 · 路线一）
-# 节点: Altare 斯德哥尔摩 VLESS + Hy2 / Nodaroo 悉尼 Hy2 + VLESS / Cloady 美西 VLESS, 共 5 个
+# 十一节点总订阅（静态合并 · 路线一）
+# 节点: Altare 斯德哥尔摩 VLESS + Hy2 / Nodaroo 悉尼 Hy2 + VLESS（旧机已下线, 占位待重建） / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 11 个条目
 # 分组: PROXY=手动选择 (可再选 自动选择/故障转移) / 自动选择=url-test 定时测速走最快 / 故障转移=当前挂了自动切下一个
 # 2026-11-25 修复1: 去除 YAML 锚点别名, 否则 FlClash 解析不了分组
 # 2026-11-25 修复2: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端节点域名解析失败); 只用国内 DoH (阿里/腾讯)
@@ -100,6 +100,52 @@ proxies:
     path: /1a2d664b8a8f44fab47ee615cae6acb1
     headers:
       Host: sanlau.alwaysdata.net
+- name: Sydney2-Reality
+  type: vless
+  server: 32.237.62.229
+  port: 38916
+  uuid: 5553b825-dbcc-43bf-a0e2-35f58c1632b2
+  network: tcp
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: r1MsJvnP2ujviLbSwmuRpl30XternX7RPq3QgydwWV0
+    short-id: 509350ab239e4fcb
+- name: Sydney2-VMess
+  type: vmess
+  server: 32.237.62.229
+  port: 2086
+  uuid: 5553b825-dbcc-43bf-a0e2-35f58c1632b2
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: Sydney2-TUIC
+  type: tuic
+  server: 32.237.62.229
+  port: 39245
+  uuid: 5553b825-dbcc-43bf-a0e2-35f58c1632b2
+  password: 9df1d4d0-b83f-42ed-81c3-dd5ecb495386
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: Sydney2-AnyTLS
+  type: anytls
+  server: 32.237.62.229
+  port: 53761
+  password: b2406bbc96531cb071a5a1f2523047e3
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
 proxy-groups:
 - name: PROXY
   type: select
@@ -113,6 +159,10 @@ proxy-groups:
   - Cloady-Node
   - Alwaysdata-XHTTP
   - Alwaysdata-WS
+  - Sydney2-Reality
+  - Sydney2-VMess
+  - Sydney2-TUIC
+  - Sydney2-AnyTLS
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -124,6 +174,10 @@ proxy-groups:
   - Cloady-Node
   - Alwaysdata-XHTTP
   - Alwaysdata-WS
+  - Sydney2-Reality
+  - Sydney2-VMess
+  - Sydney2-TUIC
+  - Sydney2-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -137,6 +191,10 @@ proxy-groups:
   - Cloady-Node
   - Alwaysdata-XHTTP
   - Alwaysdata-WS
+  - Sydney2-Reality
+  - Sydney2-VMess
+  - Sydney2-TUIC
+  - Sydney2-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
