@@ -1,6 +1,6 @@
-# Nodaroo 悉尼节点（双协议）
-# 服务器: Proxy Node（澳大利亚 Sydney AU2）
-# 出口 IP: 16.179.53.161
+# Nodaroo 迈阿密节点（双协议）
+# 服务器: My new server（美国 Miami US5, 562d6524, python generic）
+# 出口 IP: 待用户客户端实测确认
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
 # 2026-11-25 修复: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端 FlClash 解析失败); 只用国内 DoH (阿里/腾讯)
 mixed-port: 7890
@@ -25,15 +25,15 @@ dns:
 proxies:
 - name: Nodaroo-Hy2
   type: hysteria2
-  server: au2.nodaroo.fun
-  port: 2469
+  server: us5.nodaroo.fun
+  port: 25631
   password: NdHy2-9f3Kd8xQ-2026
-  sni: au2.nodaroo.fun
+  sni: us5.nodaroo.fun
   skip-cert-verify: true
 - name: Nodaroo-VLESS
   type: vless
-  server: au2.nodaroo.fun
-  port: 2469
+  server: us5.nodaroo.fun
+  port: 25631
   uuid: 7f3e9a1c-4b2d-4e8a-9c6e-1d5a3b7e9f02
   udp: true
   flow: xtls-rprx-vision
@@ -41,7 +41,7 @@ proxies:
   servername: www.microsoft.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: 1L_BMeHjg0yBb3yr2edYyvqrdFoqEf7i3BkQrrAgKlA
+    public-key: PvuemGODRbdLif4mdB13xQNxkHr9G7p0bLCY-nRTQl8
     short-id: ''
 proxy-groups:
 - name: PROXY

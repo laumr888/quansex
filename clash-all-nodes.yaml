@@ -1,5 +1,5 @@
 # 十一节点总订阅（静态合并 · 路线一）
-# 节点: Altare 斯德哥尔摩 VLESS + Hy2 / Nodaroo 悉尼 Hy2 + VLESS（旧机已下线, 占位待重建） / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 11 个条目
+# 节点: Altare 斯德哥尔摩 VLESS + Hy2 / Nodaroo 迈阿密 Hy2 + VLESS / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 11 个条目
 # 分组: PROXY=手动选择 (可再选 自动选择/故障转移) / 自动选择=url-test 定时测速走最快 / 故障转移=当前挂了自动切下一个
 # 2026-11-25 修复1: 去除 YAML 锚点别名, 否则 FlClash 解析不了分组
 # 2026-11-25 修复2: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端节点域名解析失败); 只用国内 DoH (阿里/腾讯)
@@ -43,15 +43,15 @@ proxies:
   skip-cert-verify: true
 - name: Nodaroo-Hy2
   type: hysteria2
-  server: au2.nodaroo.fun
-  port: 2469
+  server: us5.nodaroo.fun
+  port: 25631
   password: NdHy2-9f3Kd8xQ-2026
-  sni: au2.nodaroo.fun
+  sni: us5.nodaroo.fun
   skip-cert-verify: true
 - name: Nodaroo-VLESS
   type: vless
-  server: au2.nodaroo.fun
-  port: 2469
+  server: us5.nodaroo.fun
+  port: 25631
   uuid: 7f3e9a1c-4b2d-4e8a-9c6e-1d5a3b7e9f02
   udp: true
   flow: xtls-rprx-vision
@@ -59,7 +59,7 @@ proxies:
   servername: www.microsoft.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: 1L_BMeHjg0yBb3yr2edYyvqrdFoqEf7i3BkQrrAgKlA
+    public-key: PvuemGODRbdLif4mdB13xQNxkHr9G7p0bLCY-nRTQl8
     short-id: ''
 - name: Cloady-Node
   type: vless
