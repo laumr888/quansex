@@ -27,8 +27,8 @@ dns:
 proxies:
 - name: Altare-VLESS
   type: vless
-  server: se-sto10.tryaltare.ai
-  port: 25239
+  server: nl-ams01.altare.global
+  port: 25901
   uuid: 1f2ef094-1220-4a7c-9559-3b66fa331a68
   network: tcp
   udp: true
@@ -38,8 +38,8 @@ proxies:
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
-  server: se-sto10.tryaltare.ai
-  port: 25239
+  server: nl-ams01.altare.global
+  port: 25901
   password: uzQZiMO5nKwmGXoDJwGKPY2p
   sni: www.microsoft.com
   skip-cert-verify: true
