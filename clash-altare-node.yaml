@@ -1,10 +1,10 @@
-# Altare 斯德哥尔摩节点（双协议）
-# 服务器: altare-free-server（瑞典 Stockholm, AWS eu-north-1）
-# 出口 IP: 13.62.127.206
+# Altare 新加坡节点（双协议）
+# 服务器: ubuntu-sgp（Singapore, sg-sgp07, Altare 免费 Sandbox）
+# 出口 IP: 172.241.7.103
 # Altare-VLESS: TCP, 稳定保底
 # Altare-Hy2:   UDP/Hysteria2, 高延迟线路提速, 若连不上说明平台不放行 UDP, 用 VLESS 即可
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
-# 2026-11-25 修复: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端 FlClash 解析失败); 只用国内 DoH (阿里/腾讯)
+# 2026-12-07 重建: 原阿姆斯特丹机被平台删除, 同参数迁至新加坡 sg-sgp07:29439
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -27,8 +27,8 @@ dns:
 proxies:
 - name: Altare-VLESS
   type: vless
-  server: nl-ams01.altare.global
-  port: 25901
+  server: sg-sgp07.altare.global
+  port: 29439
   uuid: 1f2ef094-1220-4a7c-9559-3b66fa331a68
   network: tcp
   udp: true
@@ -38,8 +38,8 @@ proxies:
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
-  server: nl-ams01.altare.global
-  port: 25901
+  server: sg-sgp07.altare.global
+  port: 29439
   password: uzQZiMO5nKwmGXoDJwGKPY2p
   sni: www.microsoft.com
   skip-cert-verify: true
