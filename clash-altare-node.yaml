@@ -4,6 +4,7 @@
 # Altare-VLESS: TCP, 稳定保底
 # Altare-Hy2:   UDP/Hysteria2, 高延迟线路提速, 若连不上说明平台不放行 UDP, 用 VLESS 即可
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
+# 注意: 新沙盒经平台 SNI 路由转发, 客户端 SNI 必须填节点域名 sg-sgp07.altare.global, 填 www.microsoft.com 会被平台掐断连接
 # 2026-12-07 重建: 原阿姆斯特丹机被平台删除, 同参数迁至新加坡 sg-sgp07:29439
 mixed-port: 7890
 allow-lan: false
@@ -34,14 +35,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: www.microsoft.com
+  servername: sg-sgp07.altare.global
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
   server: sg-sgp07.altare.global
   port: 29439
   password: uzQZiMO5nKwmGXoDJwGKPY2p
-  sni: www.microsoft.com
+  sni: sg-sgp07.altare.global
   skip-cert-verify: true
 proxy-groups:
 - name: PROXY

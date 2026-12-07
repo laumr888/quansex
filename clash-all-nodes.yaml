@@ -32,14 +32,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: www.microsoft.com
+  servername: sg-sgp07.altare.global
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
   server: sg-sgp07.altare.global
   port: 29439
   password: uzQZiMO5nKwmGXoDJwGKPY2p
-  sni: www.microsoft.com
+  sni: sg-sgp07.altare.global
   skip-cert-verify: true
 - name: Nodaroo-Hy2
   type: hysteria2
