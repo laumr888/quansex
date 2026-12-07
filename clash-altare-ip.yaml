@@ -1,11 +1,11 @@
-# Altare 新加坡节点（双协议 · IP 直连版, 免 DNS 解析）
-# 服务器: ubuntu-sgp（Singapore, sg-sgp07, Altare 免费 Sandbox）
-# 出口 IP: 172.241.7.103
+# Altare 阿姆斯特丹节点（双协议 · IP 直连版, 免 DNS 解析）
+# 服务器: ubuntu-ams（Amsterdam, nl-ams01, Altare 免费 Sandbox）
+# 出口 IP: 88.211.218.115
 # Altare-VLESS: TCP, 稳定保底
 # Altare-Hy2:   UDP/Hysteria2, 高延迟线路提速, 若连不上说明平台不放行 UDP, 用 VLESS 即可
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
-# 注意: 新沙盒经平台 SNI 路由转发, 客户端 SNI 必须填节点域名 sg-sgp07.altare.global, 填 www.microsoft.com 会被平台掐断连接
-# 2026-12-07 重建: 原阿姆斯特丹机被平台删除, 同参数迁至新加坡 sg-sgp07:29439
+# 注意: 新沙盒经平台 SNI 路由转发, 客户端 SNI 必须填节点域名 nl-ams01.altare.global, 填 www.microsoft.com 会被平台掐断连接
+# 2026-12-07 重建: 阿姆斯特丹机被删后曾迁新加坡, 因用户网络到 172.241.7.0/24 整段不通, 最终回迁阿姆斯特丹 nl-ams01:29770
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -28,21 +28,21 @@ dns:
 proxies:
 - name: Altare-VLESS
   type: vless
-  server: 172.241.7.103
-  port: 29439
+  server: 88.211.218.115
+  port: 29770
   uuid: 1f2ef094-1220-4a7c-9559-3b66fa331a68
   network: tcp
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: sg-sgp07.altare.global
+  servername: nl-ams01.altare.global
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
-  server: 172.241.7.103
-  port: 29439
+  server: 88.211.218.115
+  port: 29770
   password: uzQZiMO5nKwmGXoDJwGKPY2p
-  sni: sg-sgp07.altare.global
+  sni: nl-ams01.altare.global
   skip-cert-verify: true
 proxy-groups:
 - name: PROXY

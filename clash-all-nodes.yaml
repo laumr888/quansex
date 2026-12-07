@@ -25,21 +25,21 @@ dns:
 proxies:
 - name: Altare-VLESS
   type: vless
-  server: sg-sgp07.altare.global
-  port: 29439
+  server: nl-ams01.altare.global
+  port: 29770
   uuid: 1f2ef094-1220-4a7c-9559-3b66fa331a68
   network: tcp
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: sg-sgp07.altare.global
+  servername: nl-ams01.altare.global
   client-fingerprint: chrome
 - name: Altare-Hy2
   type: hysteria2
-  server: sg-sgp07.altare.global
-  port: 29439
+  server: nl-ams01.altare.global
+  port: 29770
   password: uzQZiMO5nKwmGXoDJwGKPY2p
-  sni: sg-sgp07.altare.global
+  sni: nl-ams01.altare.global
   skip-cert-verify: true
 - name: Nodaroo-Hy2
   type: hysteria2
