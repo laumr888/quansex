@@ -41,6 +41,19 @@ proxies:
   password: uzQZiMO5nKwmGXoDJwGKPY2p
   sni: nl-ams01.altare.global
   skip-cert-verify: true
+- name: Altare-Docker
+  type: vless
+  server: nginx-alpine-test.go.altare.global
+  port: 443
+  uuid: 93c89326-7a62-4a82-b99c-0751b58d509b
+  network: ws
+  tls: true
+  udp: true
+  servername: nginx-alpine-test.go.altare.global
+  ws-opts:
+    path: /212683-media
+    headers:
+      Host: nginx-alpine-test.go.altare.global
 - name: Nodaroo-Hy2
   type: hysteria2
   server: us5.nodaroo.fun
@@ -154,6 +167,7 @@ proxy-groups:
   - 故障转移
   - Altare-VLESS
   - Altare-Hy2
+  - Altare-Docker
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
@@ -169,6 +183,7 @@ proxy-groups:
   proxies:
   - Altare-VLESS
   - Altare-Hy2
+  - Altare-Docker
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
@@ -186,6 +201,7 @@ proxy-groups:
   proxies:
   - Altare-VLESS
   - Altare-Hy2
+  - Altare-Docker
   - Nodaroo-Hy2
   - Nodaroo-VLESS
   - Cloady-Node
