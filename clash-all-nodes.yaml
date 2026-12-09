@@ -1,5 +1,5 @@
-# 十一节点总订阅（静态合并 · 路线一）
-# 节点: Altare 斯德哥尔摩 VLESS + Hy2 / Nodaroo 迈阿密 Hy2 + VLESS / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 11 个条目
+# 十二节点总订阅（静态合并 · 路线一）
+# 节点: Altare 阿姆斯特丹 VLESS + Hy2 + Docker / Nodaroo 迈阿密 Hy2 + VLESS / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 12 个条目
 # 分组: PROXY=手动选择 (可再选 自动选择/故障转移) / 自动选择=url-test 定时测速走最快 / 故障转移=当前挂了自动切下一个
 # 2026-11-25 修复1: 去除 YAML 锚点别名, 否则 FlClash 解析不了分组
 # 2026-11-25 修复2: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端节点域名解析失败); 只用国内 DoH (阿里/腾讯)
@@ -89,30 +89,30 @@ proxies:
       Host: ljx111cloady-eo3429fa-tony0976.cloady.io
 - name: Alwaysdata-XHTTP
   type: vless
-  server: sanlau.alwaysdata.net
+  server: fr.lauzongcai.cc.cd
   port: 443
   uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
   network: xhttp
   tls: true
   udp: true
-  servername: sanlau.alwaysdata.net
+  servername: fr.lauzongcai.cc.cd
   xhttp-opts:
     path: /591729e8fc7442f8af71397140713bb1
-    host: sanlau.alwaysdata.net
+    host: fr.lauzongcai.cc.cd
     mode: packet-up
 - name: Alwaysdata-WS
   type: vless
-  server: sanlau.alwaysdata.net
+  server: fr.lauzongcai.cc.cd
   port: 443
   uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
   network: ws
   tls: true
   udp: true
-  servername: sanlau.alwaysdata.net
+  servername: fr.lauzongcai.cc.cd
   ws-opts:
     path: /1a2d664b8a8f44fab47ee615cae6acb1
     headers:
-      Host: sanlau.alwaysdata.net
+      Host: fr.lauzongcai.cc.cd
 - name: Sydney2-Reality
   type: vless
   server: 32.237.62.229

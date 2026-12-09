@@ -1,5 +1,5 @@
-# Alwaysdata 法国节点（双节点: XHTTP + WS, 同一站点 sanlau.alwaysdata.net）
-# 平台: alwaysdata 免费 PaaS（巴黎机房, 无公网端口, 只能走站点 HTTPS）
+# Alwaysdata 法国节点（双节点: XHTTP + WS, 站点 sanlau.alwaysdata.net）
+# 2026-12-09 起客户端经 Cloudflare Worker 中转: fr.lauzongcai.cc.cd (Worker fr-relay 反代回源站), 绕开用户宽带到 185.31.40.17 的断路
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
 # DNS 只用国内 DoH (阿里/腾讯), 国外 DoH 在用户网络会被 RST
 mixed-port: 7890
@@ -24,30 +24,30 @@ dns:
 proxies:
 - name: Alwaysdata-XHTTP
   type: vless
-  server: sanlau.alwaysdata.net
+  server: fr.lauzongcai.cc.cd
   port: 443
   uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
   network: xhttp
   tls: true
   udp: true
-  servername: sanlau.alwaysdata.net
+  servername: fr.lauzongcai.cc.cd
   xhttp-opts:
     path: /591729e8fc7442f8af71397140713bb1
-    host: sanlau.alwaysdata.net
+    host: fr.lauzongcai.cc.cd
     mode: packet-up
 - name: Alwaysdata-WS
   type: vless
-  server: sanlau.alwaysdata.net
+  server: fr.lauzongcai.cc.cd
   port: 443
   uuid: 210d82c1-1603-4fbc-a607-b2f99d53cfe8
   network: ws
   tls: true
   udp: true
-  servername: sanlau.alwaysdata.net
+  servername: fr.lauzongcai.cc.cd
   ws-opts:
     path: /1a2d664b8a8f44fab47ee615cae6acb1
     headers:
-      Host: sanlau.alwaysdata.net
+      Host: fr.lauzongcai.cc.cd
 proxy-groups:
 - name: PROXY
   type: select
