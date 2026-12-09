@@ -76,17 +76,17 @@ proxies:
     short-id: ''
 - name: Cloady-Node
   type: vless
-  server: ljx111cloady-eo3429fa-tony0976.cloady.io
+  server: us.lauzongcai.cc.cd
   port: 443
   uuid: 721d7853-7cfe-4334-896f-566d6e7a3bb7
   network: ws
   tls: true
   udp: true
-  servername: ljx111cloady-eo3429fa-tony0976.cloady.io
+  servername: us.lauzongcai.cc.cd
   ws-opts:
     path: /a8f3-media-streak
     headers:
-      Host: ljx111cloady-eo3429fa-tony0976.cloady.io
+      Host: us.lauzongcai.cc.cd
 - name: Alwaysdata-XHTTP
   type: vless
   server: fr.lauzongcai.cc.cd

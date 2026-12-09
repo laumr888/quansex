@@ -1,5 +1,5 @@
-# Cloady 美西节点
-# 服务器: ljx111cloady（美国西部 US West, Cloady）
+# Cloady 美西节点（站点 ljx111cloady-eo3429fa-tony0976.cloady.io）
+# 2026-12-09 起客户端经 Cloudflare Worker 中转: us.lauzongcai.cc.cd (Worker us-relay 反代回源站), 走 CF 骨干改善跨太平洋路由
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
 # 2026-11-25 修复: DNS 去掉国外 DoH 兜底 (cloudflare/google 直连会被网络 RST, 手机端 FlClash 解析失败); 只用国内 DoH (阿里/腾讯)
 mixed-port: 7890
@@ -24,17 +24,17 @@ dns:
 proxies:
 - name: Cloady-Node
   type: vless
-  server: ljx111cloady-eo3429fa-tony0976.cloady.io
+  server: us.lauzongcai.cc.cd
   port: 443
   uuid: 721d7853-7cfe-4334-896f-566d6e7a3bb7
   network: ws
   tls: true
   udp: true
-  servername: ljx111cloady-eo3429fa-tony0976.cloady.io
+  servername: us.lauzongcai.cc.cd
   ws-opts:
     path: /a8f3-media-streak
     headers:
-      Host: ljx111cloady-eo3429fa-tony0976.cloady.io
+      Host: us.lauzongcai.cc.cd
 proxy-groups:
 - name: PROXY
   type: select
