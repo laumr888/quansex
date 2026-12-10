@@ -1,11 +1,8 @@
-# Altare 新加坡节点（双协议）
-# 服务器: ubuntu-sgp（Singapore, sg-sgp07, Altare 免费 Sandbox）
-# 出口 IP: 172.241.7.103
-# Altare-VLESS: TCP, 稳定保底
-# Altare-Hy2:   UDP/Hysteria2, 高延迟线路提速, 若连不上说明平台不放行 UDP, 用 VLESS 即可
+# Altare 新加坡节点 (VLESS+WS, 经 Cloudflare 中转)
+# 服务器: ubuntu-sg (Singapore, sg-sgp05, Altare 免费 Sandbox), 端口 29349 经 HTTPS 域名 ubuntu-sg-p39f.go.altare.global
+# 客户端经 Worker sg-relay 中转: sg.lauzongcai.cc.cd, 绕开用户网络到 172.241.7.0/24 的断路
+# 出口 IP: 172.241.7.161
 # 分流: 局域网/国内/香港直连, 广告拦截, 其余走节点
-# 注意: 新沙盒经平台 SNI 路由转发, 客户端 SNI 必须填节点域名 nl-ams01.altare.global, 填 www.microsoft.com 会被平台掐断连接
-# 2026-12-07 重建: 阿姆斯特丹机被删后曾迁新加坡, 因用户网络到 172.241.7.0/24 整段不通, 最终回迁阿姆斯特丹 nl-ams01:29770
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -26,30 +23,24 @@ dns:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
 proxies:
-- name: Altare-VLESS
+- name: Altare-SG
   type: vless
-  server: nl-ams01.altare.global
-  port: 29770
+  server: sg.lauzongcai.cc.cd
+  port: 443
   uuid: 1f2ef094-1220-4a7c-9559-3b66fa331a68
-  network: tcp
-  udp: true
+  network: ws
   tls: true
-  skip-cert-verify: true
-  servername: nl-ams01.altare.global
-  client-fingerprint: chrome
-- name: Altare-Hy2
-  type: hysteria2
-  server: nl-ams01.altare.global
-  port: 29770
-  password: uzQZiMO5nKwmGXoDJwGKPY2p
-  sni: nl-ams01.altare.global
-  skip-cert-verify: true
+  udp: true
+  servername: sg.lauzongcai.cc.cd
+  ws-opts:
+    path: /170188-media-sg
+    headers:
+      Host: sg.lauzongcai.cc.cd
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - Altare-Hy2
-  - Altare-VLESS
+  - Altare-SG
   - DIRECT
 rules:
 - DOMAIN-SUFFIX,services.googleapis.cn,PROXY
