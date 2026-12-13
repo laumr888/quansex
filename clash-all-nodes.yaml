@@ -154,6 +154,52 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
+- name: Tokyo1-Reality
+  type: vless
+  server: 54.64.102.100
+  port: 38916
+  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
+  network: tcp
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: MW4tFSl84BTDs2HY-46zJc4ZZL1yaEUAySi0BjOQvCI
+    short-id: 724a48cb1641afa7
+- name: Tokyo1-VMess
+  type: vmess
+  server: 54.64.102.100
+  port: 2086
+  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: Tokyo1-TUIC
+  type: tuic
+  server: 54.64.102.100
+  port: 39245
+  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
+  password: 7db51f5c-4174-411f-994a-7ed011a77360
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: Tokyo1-AnyTLS
+  type: anytls
+  server: 54.64.102.100
+  port: 53761
+  password: 1eb4f55522ef5c582e1a309c64369dfe
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
 proxy-groups:
 - name: PROXY
   type: select
@@ -171,6 +217,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Tokyo1-Reality
+  - Tokyo1-VMess
+  - Tokyo1-TUIC
+  - Tokyo1-AnyTLS
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -186,6 +236,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Tokyo1-Reality
+  - Tokyo1-VMess
+  - Tokyo1-TUIC
+  - Tokyo1-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -203,6 +257,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Tokyo1-Reality
+  - Tokyo1-VMess
+  - Tokyo1-TUIC
+  - Tokyo1-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
