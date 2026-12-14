@@ -154,49 +154,48 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
-- name: Tokyo1-Reality
+- name: USA1-Reality
   type: vless
-  server: 54.64.102.100
+  server: 35.160.91.226
   port: 38916
-  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
+  uuid: 1f78af3b-5d69-4d1a-b8fa-abccfb1bab6c
   network: tcp
+  tls: true
   udp: true
   flow: xtls-rprx-vision
-  tls: true
   servername: www.microsoft.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: MW4tFSl84BTDs2HY-46zJc4ZZL1yaEUAySi0BjOQvCI
-    short-id: 724a48cb1641afa7
-- name: Tokyo1-VMess
+    public-key: ukcrgp5-A8MyA4v-xo7JLbpS90zhPlMjB3wG8g1x9h8
+    short-id: fb3e5c02431bcead
+- name: USA1-VMess
   type: vmess
-  server: 54.64.102.100
+  server: 35.160.91.226
   port: 2086
-  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
+  uuid: 1f78af3b-5d69-4d1a-b8fa-abccfb1bab6c
   alterId: 0
   cipher: auto
-  udp: true
-  tls: false
   network: ws
+  tls: false
+  udp: true
   ws-opts:
     path: /vmess
-- name: Tokyo1-TUIC
+- name: USA1-TUIC
   type: tuic
-  server: 54.64.102.100
+  server: 35.160.91.226
   port: 39245
-  uuid: b60f97d5-cef2-4880-96ac-c507abfa067b
-  password: 7db51f5c-4174-411f-994a-7ed011a77360
-  alpn:
-  - h3
-  congestion-controller: bbr
-  udp-relay-mode: native
+  uuid: 1f78af3b-5d69-4d1a-b8fa-abccfb1bab6c
+  password: 51a3431c-8041-4254-8138-ecb45d10a0ee
+  alpn: [h3]
   sni: www.microsoft.com
   skip-cert-verify: true
-- name: Tokyo1-AnyTLS
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: USA1-AnyTLS
   type: anytls
-  server: 54.64.102.100
+  server: 35.160.91.226
   port: 53761
-  password: 1eb4f55522ef5c582e1a309c64369dfe
+  password: bd452e2ff3a780c91c6dfc986e7e12e4
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
@@ -217,10 +216,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
-  - Tokyo1-Reality
-  - Tokyo1-VMess
-  - Tokyo1-TUIC
-  - Tokyo1-AnyTLS
+  - USA1-Reality
+  - USA1-VMess
+  - USA1-TUIC
+  - USA1-AnyTLS
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -236,10 +235,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
-  - Tokyo1-Reality
-  - Tokyo1-VMess
-  - Tokyo1-TUIC
-  - Tokyo1-AnyTLS
+  - USA1-Reality
+  - USA1-VMess
+  - USA1-TUIC
+  - USA1-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -257,10 +256,10 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
-  - Tokyo1-Reality
-  - Tokyo1-VMess
-  - Tokyo1-TUIC
-  - Tokyo1-AnyTLS
+  - USA1-Reality
+  - USA1-VMess
+  - USA1-TUIC
+  - USA1-AnyTLS
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
