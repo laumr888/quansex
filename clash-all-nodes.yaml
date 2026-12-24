@@ -1,4 +1,4 @@
-# 十二节点总订阅（静态合并 · 路线一）
+# 十七节点总订阅（2026-12-25 加 Sydney2-HY2 + USA1-HY2，15→17）（静态合并 · 路线一）
 # 节点: Altare 新加坡 SG + 阿姆斯特丹 Docker / Nodaroo 迈阿密 Hy2 + VLESS / Cloady 美西 VLESS / Alwaysdata 巴黎 XHTTP + WS / Sydney2 悉尼 Reality + VMess + TUIC + AnyTLS, 共 11 个条目
 # 分组: PROXY=手动选择 (可再选 自动选择/故障转移) / 自动选择=url-test 定时测速走最快 / 故障转移=当前挂了自动切下一个
 # 2026-11-25 修复1: 去除 YAML 锚点别名, 否则 FlClash 解析不了分组
@@ -154,6 +154,14 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
+- name: Sydney2-HY2
+  type: hysteria2
+  server: 32.237.62.229
+  port: 39246
+  password: 29b6fb687d5b067d1c1be2091d0c7cee
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn: [h3]
 - name: USA1-Reality
   type: vless
   server: 35.160.91.226
@@ -199,6 +207,14 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
+- name: USA1-HY2
+  type: hysteria2
+  server: 35.160.91.226
+  port: 39246
+  password: dd067fc3ee3c640e36b2b1a295942a02
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn: [h3]
 proxy-groups:
 - name: PROXY
   type: select
@@ -216,10 +232,12 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   - USA1-Reality
   - USA1-VMess
   - USA1-TUIC
   - USA1-AnyTLS
+  - USA1-HY2
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -235,10 +253,12 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   - USA1-Reality
   - USA1-VMess
   - USA1-TUIC
   - USA1-AnyTLS
+  - USA1-HY2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -256,10 +276,12 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   - USA1-Reality
   - USA1-VMess
   - USA1-TUIC
   - USA1-AnyTLS
+  - USA1-HY2
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:

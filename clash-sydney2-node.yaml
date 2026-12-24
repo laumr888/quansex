@@ -69,6 +69,14 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
+- name: Sydney2-HY2
+  type: hysteria2
+  server: 32.237.62.229
+  port: 39246
+  password: 29b6fb687d5b067d1c1be2091d0c7cee
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn: [h3]
 proxy-groups:
 - name: PROXY
   type: select
@@ -79,6 +87,7 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   - DIRECT
 - name: 自动选择
   type: url-test
@@ -87,6 +96,7 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -97,6 +107,7 @@ proxy-groups:
   - Sydney2-VMess
   - Sydney2-TUIC
   - Sydney2-AnyTLS
+  - Sydney2-HY2
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
